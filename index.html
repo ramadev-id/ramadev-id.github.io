@@ -2,82 +2,140 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0f19">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Rama Devid | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
+      --bg: #0b0f19;
+      --surface: rgba(30, 41, 59, 0.7);
+      --surface-solid: #131b2e;
+      --border: rgba(255, 255, 255, 0.08);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-hover: #0284c7;
+      --accent-glow: rgba(56, 189, 248, 0.25);
+      --accent-hover: #0ea5e9;
+      --nav-height: 68px;
     }
 
+    /* Koreksi selector universal dari '-' menjadi '*' */
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
     }
 
     body {
       background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 50% -10%, rgba(56, 189, 248, 0.14), transparent 50%),
+        radial-gradient(circle at 90% 80%, rgba(99, 102, 241, 0.08), transparent 45%);
       color: var(--text);
       line-height: 1.6;
-      padding: 2rem 1rem;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      padding: calc(1rem + env(safe-area-inset-top)) 1rem calc(var(--nav-height) + 2rem + env(safe-area-inset-bottom));
+    }
+
+    /* Desktop Top Bar (Tersembunyi di HP) */
+    .top-nav {
+      display: none;
     }
 
     .container {
-      max-width: 800px;
+      max-width: 820px;
       margin: 0 auto;
     }
 
+    /* Header / Hero */
     header {
       text-align: center;
-      padding: 3rem 1rem;
+      padding: 2.5rem 0.5rem 2rem;
     }
 
     .badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       color: var(--accent);
       padding: 0.35rem 0.9rem;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      letter-spacing: 0.01em;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #22c55e;
     }
 
     h1 {
-      font-size: 2.5rem;
-      margin-bottom: 0.75rem;
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 0.9rem;
+      background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .subtitle {
       color: var(--muted);
-      max-width: 550px;
-      margin: 0 auto 1.75rem;
+      font-size: 0.98rem;
+      max-width: 520px;
+      margin: 0 auto 2rem;
     }
 
     .btn-group {
       display: flex;
-      gap: 1rem;
+      gap: 0.75rem;
       justify-content: center;
       flex-wrap: wrap;
     }
 
     .btn {
-      padding: 0.7rem 1.4rem;
-      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 14px;
       text-decoration: none;
       font-weight: 600;
-      transition: 0.2s;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: scale(0.96);
     }
 
     .btn-primary {
       background: var(--accent);
-      color: #0f172a;
+      color: #0b0f19;
+      box-shadow: 0 8px 24px -6px var(--accent-glow);
     }
 
     .btn-primary:hover {
@@ -86,7 +144,10 @@
     }
 
     .btn-outline {
-      border: 1px solid var(--muted);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
       color: var(--text);
     }
 
@@ -95,85 +156,349 @@
       color: var(--accent);
     }
 
+    /* Sections */
     section {
-      margin-top: 2.5rem;
+      margin-top: 2.75rem;
+      scroll-margin-top: 1.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
     }
 
     h2 {
-      font-size: 1.35rem;
-      margin-bottom: 1rem;
-      border-left: 4px solid var(--accent);
-      padding-left: 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
     }
 
+    .section-count {
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--surface-solid);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    /* Cards Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
     }
 
     .card {
-      background: var(--card);
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       padding: 1.25rem;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      transition: transform 0.18s ease, border-color 0.2s ease;
+    }
+
+    .card:active {
+      transform: scale(0.985);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .icon-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 0.4rem;
-      color: var(--accent);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
     }
 
     .card p {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .tags {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-top: 0.9rem;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    /* Contact Card */
+    .contact-card {
+      text-align: center;
+      padding: 1.75rem 1.25rem;
+    }
+
+    .contact-card p {
+      margin-bottom: 1.25rem;
+      max-width: 440px;
+      margin-inline: auto;
+    }
+
+    .email-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      background: rgba(56, 189, 248, 0.1);
+      padding: 0.7rem 1.25rem;
+      border-radius: 12px;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      transition: transform 0.15s ease;
+    }
+
+    .email-link:active {
+      transform: scale(0.96);
     }
 
     footer {
       text-align: center;
-      margin-top: 4rem;
+      margin-top: 3rem;
+      color: #64748b;
+      font-size: 0.8rem;
+    }
+
+    /* Bottom Navigation Bar (Native App Style di HP) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--nav-height) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: rgba(11, 15, 25, 0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 100;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.2rem;
       color: var(--muted);
-      font-size: 0.85rem;
+      text-decoration: none;
+      font-size: 0.7rem;
+      font-weight: 500;
+      width: 100%;
+      height: 100%;
+      transition: color 0.2s ease, transform 0.15s ease;
+    }
+
+    .nav-item:active {
+      transform: scale(0.92);
+    }
+
+    .nav-item.active {
+      color: var(--accent);
+    }
+
+    /* Tampilan Layar Lebar (Tablet & Desktop) */
+    @media (min-width: 640px) {
+      body {
+        padding: 1.5rem 1.5rem 4rem;
+      }
+
+      .top-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 820px;
+        margin: 0 auto 2rem;
+        padding: 0.75rem 1.25rem;
+        background: var(--surface);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+      }
+
+      .brand {
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .top-links {
+        display: flex;
+        gap: 1.25rem;
+      }
+
+      .top-links a {
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 0.88rem;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+
+      .top-links a:hover {
+        color: var(--accent);
+      }
+
+      .bottom-nav {
+        display: none;
+      }
+
+      header {
+        padding: 3.5rem 1rem 2.5rem;
+      }
+
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+      }
+
+      .card:hover {
+        border-color: rgba(56, 189, 248, 0.35);
+        transform: translateY(-2px);
+      }
+    }
+
+    /* Di HP tombol hero jadi full-width agar mudah diketuk jempol */
+    @media (max-width: 639px) {
+      .btn-group {
+        flex-direction: column;
+      }
+      .btn {
+        width: 100%;
+      }
     }
   </style>
 </head>
 <body>
+
+  <!-- Navigasi Desktop -->
+  <nav class="top-nav">
+    <a href="#beranda" class="brand">Rama Devid.</a>
+    <div class="top-links">
+      <a href="#beranda">Beranda</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+  </nav>
+
   <div class="container">
-    <header>
-      <span class="badge">Selamat Datang</span>
+    <header id="beranda">
+      <div class="badge">
+        <span class="dot"></span>
+        Tersedia untuk Kolaborasi
+      </div>
       <h1>Halo, Saya Rama Devid</h1>
       <p class="subtitle">
         Web Developer &amp; Penggemar Teknologi. Membangun aplikasi web yang cepat, bersih, dan fungsional.
       </p>
       <div class="btn-group">
         <a href="#proyek" class="btn btn-primary">Lihat Proyek</a>
-        <a href="https://github.com" target="_blank" class="btn btn-outline">Profil GitHub</a>
+        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          Profil GitHub
+        </a>
       </div>
     </header>
 
     <section id="proyek">
-      <h2>Proyek Pilihan</h2>
+      <div class="section-header">
+        <h2>Proyek Pilihan</h2>
+        <span class="section-count">3 Karya</span>
+      </div>
       <div class="grid">
-        <div class="card">
-          <h3>Sistem Informasi Web</h3>
+        <article class="card">
+          <div class="card-top">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            </div>
+            <h3>Sistem Informasi Web</h3>
+          </div>
           <p>Aplikasi pengelolaan data berbasis web modern dengan tampilan responsif dan mudah digunakan.</p>
-        </div>
-        <div class="card">
-          <h3>Landing Page Bisnis</h3>
+          <div class="tags">
+            <span class="tag">Web App</span>
+            <span class="tag">Dashboard</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3>Landing Page Bisnis</h3>
+          </div>
           <p>Halaman profil usaha dengan optimasi kecepatan tinggi dan desain ramah perangkat mobile.</p>
-        </div>
-        <div class="card">
-          <h3>Eksperimen &amp; Open Source</h3>
+          <div class="tags">
+            <span class="tag">UI/UX</span>
+            <span class="tag">Mobile First</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <div class="icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Eksperimen &amp; Open Source</h3>
+          </div>
           <p>Kumpulan proyek kecil, alat bantu coding, dan catatan belajar pemrograman.</p>
-        </div>
+          <div class="tags">
+            <span class="tag">GitHub</span>
+            <span class="tag">Tools</span>
+          </div>
+        </article>
       </div>
     </section>
 
     <section id="kontak">
-      <h2>Kontak</h2>
-      <div class="card">
-        <p>Tertarik berdiskusi atau berkolaborasi? Hubungi saya melalui email di <strong>emailkamu@contoh.com</strong> atau kunjungi akun GitHub saya.</p>
+      <div class="section-header">
+        <h2>Kontak</h2>
+      </div>
+      <div class="card contact-card">
+        <p>Tertarik berdiskusi atau berkolaborasi? Hubungi saya melalui email atau kunjungi akun GitHub saya.</p>
+        <a href="mailto:emailkamu@contoh.com" class="email-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          emailkamu@contoh.com
+        </a>
       </div>
     </section>
 
@@ -181,5 +506,39 @@
       <p>&copy; 2026 Rama Devid. Dibuat dengan GitHub Pages.</p>
     </footer>
   </div>
+
+  <!-- Navigasi Bawah Khusus Mobile (Native Feel) -->
+  <nav class="bottom-nav" aria-label="Navigasi Utama">
+    <a href="#beranda" class="nav-item active">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Beranda</span>
+    </a>
+    <a href="#proyek" class="nav-item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      <span>Proyek</span>
+    </a>
+    <a href="#kontak" class="nav-item">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Kontak</span>
+    </a>
+  </nav>
+
+  <script>
+    // Otomatis memindahkan indikator menu aktif saat halaman di-scroll
+    const navItems = document.querySelectorAll('.bottom-nav .nav-item');
+    const sections = ['beranda', 'proyek', 'kontak'].map(id => document.getElementById(id));
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navItems.forEach(item => {
+            item.classList.toggle('active', item.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -45% 0px' });
+
+    sections.forEach(sec => sec && observer.observe(sec));
+  </script>
 </body>
 </html>
